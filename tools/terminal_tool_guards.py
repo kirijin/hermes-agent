@@ -69,7 +69,7 @@ def _blocked_json(error: str, status: str) -> str:
 _SHELL_LEVEL_BACKGROUND_RE = re.compile(
     r"(?:^|[;&|]\s*|&&\s*|\|\|\s*|\$\(\s*)(?:nohup|disown|setsid)\b", re.IGNORECASE | re.MULTILINE
 )
-_INLINE_BACKGROUND_AMP_RE = re.compile(r"\s&\s")
+_INLINE_BACKGROUND_AMP_RE = re.compile(r"\s&(?=\s*\w)")
 _TRAILING_BACKGROUND_AMP_RE = re.compile(r"\s&\s*(?:#.*)?$")
 
 
